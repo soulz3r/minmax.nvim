@@ -1,9 +1,9 @@
 local M = {}
-local background = "#202A21"
+local background = p.background or p.black
 
 local palettes = {
   phosphor = {
-    black = "#090d08", fg = "#9acb78", bright = "#c4e6a0",
+    black = "#090d08", background = "#202A21", fg = "#9acb78", bright = "#c4e6a0",
     mid = "#79a85b", dim = "#58734a", muted = "#344b32",
     accent = "#d6a45d", accent_bright = "#efc477",
     string = "#b6bd78", red = "#d97968",
