@@ -36,6 +36,8 @@ for variant, expected in pairs(variants) do
   assert(highlights.Normal.bg == expected.background, variant .. ": Normal background")
   assert(highlights.NormalFloat.bg == expected.background, variant .. ": float background")
   assert(highlights.Pmenu.bg == expected.background, variant .. ": completion background")
+  assert(highlights.StatusLine.bg == expected.background, variant .. ": active statusline background")
+  assert(highlights.StatusLineNC.bg == expected.background, variant .. ": inactive statusline background")
   assert(highlights.MiniFilesNormal.bg == expected.background, variant .. ": mini.files normal background")
   assert(highlights.MiniFilesTitle.bg == expected.background, variant .. ": mini.files unfocused title background")
   assert(highlights.MiniFilesTitleFocused.bg == expected.background, variant .. ": mini.files focused title background")
