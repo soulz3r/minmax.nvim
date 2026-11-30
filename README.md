@@ -1,6 +1,6 @@
 # minmax.nvim
 
-A minimal, terminal-inspired colorscheme family for Neovim. Built around phosphor tones, restrained accents, transparent editor surfaces, and clear syntax hierarchy.
+A minimal, terminal-inspired colorscheme family for Neovim. Built around phosphor tones, restrained accents, opaque dark editor surfaces, and clear syntax hierarchy.
 
 ## Variants
 
@@ -39,7 +39,7 @@ No globals, setup calls, or custom commands are required.
 ## Design
 
 - Four distinct palettes sharing one visual language.
-- Transparent backgrounds, including floating windows and completion menus.
+- Opaque variant-matched backgrounds for editor windows, floating windows, and completion menus.
 - Deliberate syntax hierarchy with selective bold for keywords, functions, types, declarations, and headings.
 - Traditional Vim highlight groups and modern Tree-sitter captures.
 - Neovim diagnostics, LSP, diff, statusline, and common plugin highlight groups.
@@ -57,7 +57,7 @@ The same four palettes are available outside Neovim:
 | Amber | `ports/wezterm/minmax-amber.toml` | `ports/termux/minmax-amber.properties` | `ports/fzf/minmax-amber.sh` |
 | Oxide | `ports/wezterm/minmax-oxide.toml` | `ports/termux/minmax-oxide.properties` | `ports/fzf/minmax-oxide.sh` |
 
-The Neovim colorschemes retain their own four variant identities. The terminal ports intentionally share a separate green-dominant direction: ANSI slots traditionally used for blue, magenta, and cyan are remapped to distinct moss, sage, and mint greens. Directories, prompts, selections, and important UI markers use bold or bright green. Amber remains available for emphasis and warnings; red is reserved for errors and archives. No blue, cyan, or magenta hues are used in these terminal palettes. WezTerm keeps ten additional Minmax colors at indexes 16-25 for optional semantic styling; indexes 26-255 remain untouched. Bash `LS_COLORS` uses portable ANSI codes, so its file-type colors do not depend on WezTerm-specific indexes.
+The Neovim colorschemes retain their own four variant identities and opaque editor backgrounds. The terminal ports intentionally share a separate green-dominant direction: ANSI slots traditionally used for blue, magenta, and cyan are remapped to distinct moss, sage, and mint greens. Directories, prompts, selections, and important UI markers use bold or bright green. Amber remains available for emphasis and warnings; red is reserved for errors and archives. No blue, cyan, or magenta hues are used in these terminal palettes. WezTerm keeps ten additional Minmax colors at indexes 16-25 for optional semantic styling; indexes 26-255 remain untouched. Bash `LS_COLORS` uses portable ANSI codes, so its file-type colors do not depend on WezTerm-specific indexes.
 
 ### WezTerm
 
@@ -70,7 +70,7 @@ config.color_scheme = "minmax-phosphor"
 
 On POSIX systems, WezTerm also searches `~/.config/wezterm/colors`.
 
-The terminal background stays opaque for legible terminal applications. The Neovim colorscheme itself remains transparent. The terminal port changes do not alter the Neovim highlight palette.
+The terminal background stays opaque for legible terminal applications. The Neovim colorscheme uses its own opaque, variant-specific editor background. The terminal port changes do not alter the Neovim highlight palette.
 
 ### Termux
 
