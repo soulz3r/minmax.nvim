@@ -1,4 +1,5 @@
 local M = {}
+local background = "#202A21"
 
 local palettes = {
   phosphor = {
@@ -44,13 +45,13 @@ function M.setup(style)
 
   set_groups({
     -- Core editor
-    Normal = { fg = p.fg, bg = p.black },
-    NormalNC = { fg = p.fg, bg = p.black },
-    NormalFloat = { fg = p.fg, bg = p.black },
+    Normal = { fg = p.fg, bg = background },
+    NormalNC = { fg = p.fg, bg = background },
+    NormalFloat = { fg = p.fg, bg = background },
     EndOfBuffer = { fg = p.muted },
-    SignColumn = { fg = p.fg, bg = p.black },
-    FoldColumn = { fg = p.dim, bg = p.black },
-    Folded = { fg = p.dim, bg = p.black, italic = true },
+    SignColumn = { fg = p.fg, bg = background },
+    FoldColumn = { fg = p.dim, bg = background },
+    Folded = { fg = p.dim, bg = background, italic = true },
     LineNr = { fg = p.dim },
     CursorLine = { bg = "NONE" },
     CursorLineNr = { fg = p.bright, bold = true },
@@ -74,16 +75,16 @@ function M.setup(style)
     MatchParen = { fg = p.bright, bg = "NONE", underline = true, bold = true },
 
     -- Floating windows and completion
-    FloatBorder = { fg = p.mid, bg = p.black },
-    FloatTitle = { fg = p.accent, bg = p.black, bold = true },
-    FloatFooter = { fg = p.dim, bg = p.black },
-    Pmenu = { fg = p.fg, bg = p.black },
+    FloatBorder = { fg = p.mid, bg = background },
+    FloatTitle = { fg = p.accent, bg = background, bold = true },
+    FloatFooter = { fg = p.dim, bg = background },
+    Pmenu = { fg = p.fg, bg = background },
     PmenuSel = { fg = p.bright, bg = "NONE", reverse = true, bold = true },
-    PmenuSbar = { bg = p.black },
+    PmenuSbar = { bg = background },
     PmenuThumb = { bg = p.dim },
-    PmenuKind = { fg = p.mid, bg = p.black },
+    PmenuKind = { fg = p.mid, bg = background },
     PmenuKindSel = { fg = p.bright, bg = "NONE", reverse = true },
-    PmenuExtra = { fg = p.dim, bg = p.black },
+    PmenuExtra = { fg = p.dim, bg = background },
     PmenuExtraSel = { fg = p.bright, bg = "NONE", reverse = true },
     WildMenu = { fg = p.black, bg = p.bright, bold = true },
     Question = { fg = p.accent, bold = true },
