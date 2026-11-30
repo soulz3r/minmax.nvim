@@ -1,0 +1,44 @@
+-- Run with: nvim --headless -u NONE -l tests/run.lua
+package.path = "./lua/?.lua;./lua/?/init.lua;" .. package.path
+
+local highlights = {}
+vim = {
+  opt = setmetatable({}, {
+    __newindex = function(_, key, value)
+      rawset(vim.opt, key, value)
+    end,
+  }),
+  g = {},
+  api = {
+    nvim_set_hl = function(_, group, spec)
+      highlights[group] = spec
+    end,
+  },
+}
+
+local theme = require("minmax.theme")
+
+local variants = {
+  phosphor = { background = "#202A21", foreground = "#9acb78", name = "minmax-phosphor" },
+  mono = { background = "#080c09", foreground = "#a6c5a8", name = "minmax-mono" },
+  amber = { background = "#100c07", foreground = "#d6a45d", name = "minmax-amber" },
+  oxide = { background = "#090e0d", foreground = "#83b5a3", name = "minmax-oxide" },
+}
+
+for variant, expected in pairs(variants) do
+  highlights = {}
+  theme.setup(variant)
+
+  assert(vim.g.colors_name == expected.name, variant .. ": colorscheme name")
+  assert(vim.opt.background == "dark", variant .. ": background option")
+  assert(highlights.Normal, variant .. ": Normal highlight exists")
+  assert(highlights.Normal.fg == expected.foreground, variant .. ": Normal foreground")
+  assert(highlights.Normal.bg == expected.background, variant .. ": Normal background")
+  assert(highlights.NormalFloat.bg == expected.background, variant .. ": float background")
+  assert(highlights.Pmenu.bg == expected.background, variant .. ": completion background")
+end
+
+local ok, err = pcall(theme.setup, "not-a-variant")
+assert(not ok and tostring(err):find("unknown variant", 1, true), "unknown variants must fail clearly")
+
+print("Minmax theme checks: 4 variants passed")
