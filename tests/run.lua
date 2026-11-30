@@ -36,6 +36,9 @@ for variant, expected in pairs(variants) do
   assert(highlights.Normal.bg == expected.background, variant .. ": Normal background")
   assert(highlights.NormalFloat.bg == expected.background, variant .. ": float background")
   assert(highlights.Pmenu.bg == expected.background, variant .. ": completion background")
+  assert(highlights.MiniFilesNormal.bg == expected.background, variant .. ": mini.files normal background")
+  assert(highlights.MiniFilesTitle.bg == expected.background, variant .. ": mini.files unfocused title background")
+  assert(highlights.MiniFilesTitleFocused.bg == expected.background, variant .. ": mini.files focused title background")
 end
 
 local ok, err = pcall(theme.setup, "not-a-variant")
