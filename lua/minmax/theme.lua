@@ -1,5 +1,4 @@
 local M = {}
-local background = p.background or p.black
 
 local palettes = {
   phosphor = {
@@ -39,6 +38,9 @@ function M.setup(style)
   if not p then
     error("minmax.nvim: unknown variant '" .. tostring(style) .. "'")
   end
+
+  -- Resolve the variant background only after selecting its palette.
+  local background = p.background or p.black
 
   vim.opt.background = "dark"
   vim.g.colors_name = "minmax-" .. style
