@@ -202,6 +202,9 @@ function M.setup(style)
     MiniStatuslineModeVisual = { fg = p.black, bg = p.accent, bold = true },
     MiniStatuslineModeCommand = { fg = p.black, bg = p.accent_bright, bold = true },
     MiniStatuslineModeOther = { fg = p.black, bg = p.mid, bold = true },
+    MiniFilesNormal = { fg = p.fg, bg = background },
+    MiniFilesTitle = { fg = p.dim, bg = background },
+    MiniFilesTitleFocused = { fg = p.accent, bg = background, bold = true },
   })
 
   -- Tree-sitter captures. Bold is reserved for syntax structure:
