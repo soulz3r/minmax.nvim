@@ -176,8 +176,10 @@ function M.setup(style)
     GitSignsDelete = { fg = p.red },
 
     -- Status and tab lines
-    StatusLine = { fg = p.fg, bg = "NONE" },
-    StatusLineNC = { fg = p.dim, bg = "NONE" },
+    StatusLine = { fg = p.fg, bg = background },
+    StatusLineNC = { fg = p.dim, bg = background },
+    lualine_c_normal = { fg = p.fg, bg = background },
+    lualine_x_normal = { fg = p.fg, bg = background },
     TabLine = { fg = p.dim, bg = "NONE" },
     TabLineFill = { bg = "NONE" },
     TabLineSel = { fg = p.bright, bg = "NONE", bold = true, underline = true },
