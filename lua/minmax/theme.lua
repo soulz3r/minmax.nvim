@@ -133,6 +133,17 @@ function M.setup(style)
     Ignore = { fg = p.dim },
     Todo = { fg = p.black, bg = p.accent_bright, bold = true },
 
+    -- Man pages
+    manHeader = { fg = p.bright, bold = true },
+    manSectionHeading = { fg = p.mid, bold = true },
+    manSubHeading = { fg = p.accent, bold = true },
+    manOptionDesc = { fg = p.accent_bright, bold = true },
+    manReference = { fg = p.dim, underline = true },
+    manUnderline = { fg = p.bright, underline = true },
+    manBold = { fg = p.bright, bold = true },
+    manItalic = { fg = p.fg, italic = true },
+    manCFuncDefinition = { fg = p.bright, bold = true },
+
     -- Diagnostics
     DiagnosticError = { fg = p.red },
     DiagnosticWarn = { fg = p.accent },
