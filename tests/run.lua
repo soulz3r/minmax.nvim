@@ -14,7 +14,10 @@ vim = {
     nvim_set_hl = function(_, group, spec)
       highlights[group] = spec
     end,
-    nvim_create_augroup = function(name)
+    nvim_create_augroup = function(name, opts)
+      if opts and opts.clear then
+        autocmds = {}
+      end
       return name
     end,
     nvim_create_autocmd = function(event, spec)
