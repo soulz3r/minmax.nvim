@@ -40,7 +40,8 @@ for variant, expected in pairs(variants) do
   assert(highlights.manReference.underline, variant .. ": man references are underlined")
   assert(highlights.manItalic.italic, variant .. ": man italics are preserved")
   local surface = variant == "phosphor" and "#1A2226" or expected.background
-  assert(highlights.NormalFloat.bg == surface, variant .. ": float background")
+  local elevated = variant == "phosphor" and "#202A2D" or expected.background
+  assert(highlights.NormalFloat.bg == elevated, variant .. ": float background")
   assert(highlights.Pmenu.bg == surface, variant .. ": completion background")
   assert(highlights.StatusLine.bg == surface, variant .. ": active statusline background")
   assert(highlights.StatusLineNC.bg == surface, variant .. ": inactive statusline background")
