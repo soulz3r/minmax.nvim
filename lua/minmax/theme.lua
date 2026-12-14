@@ -8,18 +8,19 @@ local palettes = {
       border = "#414458",
     },
     neutrals = {
+      fg = "#C6CAD8",
       comment = "#62677F", doc = "#7B8098", disabled = "#777D99",
       line_nr = "#62677F",
     },
     -- Every luminous hue belongs to the Phosphor spectrum.
     family = {
       green = {
-        fg = "#B8E49B", bright = "#D7E9C3", mid = "#91DF79",
+        signature = "#B8E49B", bright = "#D7E9C3", mid = "#91DF79",
         dim = "#789B78", muted = "#536B5B",
       },
       cyan = { sage = "#83D9D0" },
       blue = { blue = "#8DBCF0" },
-      violet = { lavender = "#AAA7D9" },
+      violet = { lavender = "#BDA7F2" },
       rose = { red = "#E58D91" },
       amber = { accent = "#F2AD72", search = "#F2AD72" },
       yellow = { accent_bright = "#E8D58E", string = "#E8D58E" },
@@ -81,6 +82,7 @@ function M.setup(style)
   local sage = p.sage or p.mid
   local lavender = p.lavender or p.fg
   local search = p.search or p.accent_bright
+  local signature = p.signature or p.mid or p.fg
 
   vim.opt.background = "dark"
   vim.g.colors_name = "minmax-" .. style
@@ -155,7 +157,7 @@ function M.setup(style)
     Keyword = { fg = lavender, bold = true },
     Exception = { fg = p.red, bold = true },
     Type = { fg = sage, bold = true },
-    StorageClass = { fg = p.fg, bold = true },
+    StorageClass = { fg = signature, bold = true },
     Structure = { fg = sage, bold = true },
     Typedef = { fg = sage, bold = true },
     PreProc = { fg = p.mid, bold = true },
@@ -189,7 +191,7 @@ function M.setup(style)
     DiagnosticWarn = { fg = p.accent },
     DiagnosticInfo = { fg = p.mid },
     DiagnosticHint = { fg = p.dim },
-    DiagnosticOk = { fg = p.fg },
+    DiagnosticOk = { fg = signature },
     DiagnosticVirtualTextError = { fg = p.red },
     DiagnosticVirtualTextWarn = { fg = p.accent },
     DiagnosticVirtualTextInfo = { fg = p.mid },
@@ -215,11 +217,11 @@ function M.setup(style)
     LspSignatureActiveParameter = { fg = p.bright, bold = true },
 
     -- Diff and version control
-    DiffAdd = { fg = p.fg, bg = "NONE" },
+    DiffAdd = { fg = signature, bg = "NONE" },
     DiffChange = { fg = p.accent, bg = "NONE" },
     DiffDelete = { fg = p.red, bg = "NONE" },
     DiffText = { fg = p.accent_bright, bg = "NONE", underline = true },
-    Added = { fg = p.fg },
+    Added = { fg = signature },
     Changed = { fg = p.accent },
     Removed = { fg = p.red },
     GitSignsAdd = { fg = p.mid },
@@ -347,7 +349,7 @@ function M.setup(style)
   set_groups({
     cStatement = { fg = lavender, bold = true },
     cType = { fg = sage, bold = true },
-    cStorageClass = { fg = p.fg, bold = true },
+    cStorageClass = { fg = signature, bold = true },
     cStructure = { fg = sage, bold = true },
     cOperator = { fg = p.accent },
     cConstant = { fg = p.accent },
