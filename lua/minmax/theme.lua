@@ -65,7 +65,7 @@ function M.setup(style)
     -- Core editor
     Normal = { fg = p.fg, bg = background },
     NormalNC = { fg = p.fg, bg = background },
-    NormalFloat = { fg = p.fg, bg = surface },
+    NormalFloat = { fg = p.fg, bg = elevated },
     EndOfBuffer = { fg = p.muted },
     SignColumn = { fg = p.fg, bg = background },
     FoldColumn = { fg = disabled, bg = background },
@@ -84,8 +84,8 @@ function M.setup(style)
     VertSplit = { fg = border, bg = "NONE" },
 
     -- Selection, search and navigation
-    Visual = { fg = p.bright, bg = selection },
-    VisualNOS = { fg = p.bright, bg = selection },
+    Visual = { fg = p.bright, bg = selection, reverse = not p.selection },
+    VisualNOS = { fg = p.bright, bg = selection, reverse = not p.selection },
     Search = { fg = search, bg = "NONE", underline = true },
     IncSearch = { fg = p.black, bg = p.accent_bright, bold = true },
     CurSearch = { fg = p.black, bg = p.accent_bright, bold = true },
@@ -93,11 +93,11 @@ function M.setup(style)
     MatchParen = { fg = p.bright, bg = "NONE", underline = true, bold = true },
 
     -- Floating windows and completion
-    FloatBorder = { fg = border, bg = surface },
-    FloatTitle = { fg = p.accent, bg = surface, bold = true },
-    FloatFooter = { fg = disabled, bg = surface },
+    FloatBorder = { fg = border, bg = elevated },
+    FloatTitle = { fg = p.accent, bg = elevated, bold = true },
+    FloatFooter = { fg = disabled, bg = elevated },
     Pmenu = { fg = p.fg, bg = surface },
-    PmenuSel = { fg = p.bright, bg = selection, bold = true },
+    PmenuSel = { fg = p.bright, bg = selection, bold = true, reverse = not p.selection },
     PmenuSbar = { bg = surface },
     PmenuThumb = { bg = p.mid },
     PmenuKind = { fg = sage, bg = surface },
@@ -122,7 +122,7 @@ function M.setup(style)
     Boolean = { fg = p.accent_bright, bold = true },
     Float = { fg = p.accent },
     Identifier = { fg = p.fg },
-    Function = { fg = p.bright, bold = true },
+    Function = { fg = p.mid, bold = true },
     Statement = { fg = lavender, bold = true },
     Conditional = { fg = lavender, bold = true },
     Repeat = { fg = lavender, bold = true },
@@ -274,12 +274,12 @@ function M.setup(style)
     ["@number"] = { fg = p.accent },
     ["@number.float"] = { fg = p.accent },
 
-    ["@function"] = { fg = p.bright, bold = true },
-    ["@function.call"] = { fg = p.bright, bold = true },
+    ["@function"] = { fg = p.mid, bold = true },
+    ["@function.call"] = { fg = p.mid, bold = true },
     ["@function.builtin"] = { fg = p.accent, bold = true },
-    ["@function.method"] = { fg = p.bright, bold = true },
-    ["@function.method.call"] = { fg = p.bright, bold = true },
-    ["@method"] = { fg = p.bright, bold = true },
+    ["@function.method"] = { fg = p.mid, bold = true },
+    ["@function.method.call"] = { fg = p.mid, bold = true },
+    ["@method"] = { fg = p.mid, bold = true },
     ["@constructor"] = { fg = sage, bold = true },
 
     ["@keyword"] = { fg = lavender, bold = true },
