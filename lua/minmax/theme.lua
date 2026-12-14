@@ -2,15 +2,16 @@ local M = {}
 
 local palettes = {
   phosphor = {
-    black = "#101518", background = "#141B1F", surface = "#1A2226",
-    elevated = "#202A2D", overlay = "#273235", selection = "#303D3B",
-    border = "#35423F", fg = "#A6C995", bright = "#C5DDB5",
-    mid = "#88AD79", dim = "#718B6C", muted = "#465C4B",
-    comment = "#46564D", doc = "#53665A", disabled = "#53615A",
-    line_nr = "#53615A", sage = "#9BBFB9",
-    accent = "#D6B486", accent_bright = "#C9C99C",
-    lavender = "#AAA7BC", search = "#806E50",
-    string = "#C9C99C", red = "#C58F88",
+    black = "#11121C", background = "#171925", surface = "#1E2030",
+    elevated = "#25283A", overlay = "#2D3043", selection = "#383B50",
+    border = "#414458", fg = "#B8E49B", bright = "#D2F2BD",
+    mid = "#91DF79", dim = "#9293AA", muted = "#62677F",
+    comment = "#62677F", doc = "#7B8098", disabled = "#777D99",
+    line_nr = "#62677F", sage = "#83D9D0",
+    accent = "#F2AD72", accent_bright = "#E8D58E",
+    lavender = "#C2A6F7", search = "#F2AD72",
+    string = "#E8D58E", red = "#E58D91",
+    blue = "#8DBCF0",
   },
   mono = {
     black = "#080c09", fg = "#a6c5a8", bright = "#e0f0df",
@@ -147,7 +148,7 @@ function M.setup(style)
     Bold = { fg = p.bright, bold = true },
     Italic = { italic = true },
     Ignore = { fg = disabled },
-    Todo = { fg = p.black, bg = p.accent_bright, bold = true },
+    Todo = { fg = p.black, bg = p.accent, bold = true },
 
     -- Man pages
     manHeader = { fg = p.bright, bold = true },
@@ -253,7 +254,7 @@ function M.setup(style)
   set_groups({
     ["@comment"] = { fg = comment, italic = true },
     ["@comment.documentation"] = { fg = doc, italic = true },
-    ["@comment.todo"] = { fg = p.black, bg = p.accent_bright, bold = true },
+    ["@comment.todo"] = { fg = p.black, bg = p.accent, bold = true },
     ["@variable"] = { fg = p.fg },
     ["@variable.builtin"] = { fg = p.accent },
     ["@variable.parameter"] = { fg = p.fg, italic = true },
@@ -320,7 +321,7 @@ function M.setup(style)
 
   -- C and C++-specific legacy groups remain useful without Tree-sitter.
   set_groups({
-    cStatement = { fg = p.fg, bold = true },
+    cStatement = { fg = lavender, bold = true },
     cType = { fg = sage, bold = true },
     cStorageClass = { fg = p.fg, bold = true },
     cStructure = { fg = sage, bold = true },
@@ -329,7 +330,7 @@ function M.setup(style)
     cPreProc = { fg = p.mid, bold = true },
     cInclude = { fg = p.accent, bold = true },
     cDefine = { fg = p.accent, bold = true },
-    cppStatement = { fg = p.fg, bold = true },
+    cppStatement = { fg = lavender, bold = true },
     cppType = { fg = sage, bold = true },
     cppAccess = { fg = p.fg, bold = true },
     cppModifier = { fg = p.fg, bold = true },
