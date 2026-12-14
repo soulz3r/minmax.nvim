@@ -2,10 +2,10 @@ local M = {}
 
 local palettes = {
   phosphor = {
-    black = "#11121C", background = "#171925", surface = "#1E2030",
-    elevated = "#25283A", overlay = "#2D3043", selection = "#383B50",
-    border = "#414458", fg = "#B8E49B", bright = "#D2F2BD",
-    mid = "#91DF79", dim = "#9293AA", muted = "#62677F",
+    black = "#151822", background = "#1B1F2A", surface = "#22283A",
+    elevated = "#2A2F44", overlay = "#30384F", selection = "#3A4057",
+    border = "#414458", fg = "#B8E49B", bright = "#D7E9C3",
+    mid = "#91DF79", dim = "#789B78", muted = "#536B5B",
     comment = "#62677F", doc = "#7B8098", disabled = "#777D99",
     line_nr = "#62677F", sage = "#83D9D0",
     accent = "#F2AD72", accent_bright = "#E8D58E",
