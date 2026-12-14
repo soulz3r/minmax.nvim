@@ -2,10 +2,15 @@ local M = {}
 
 local palettes = {
   phosphor = {
-    black = "#090d08", background = "#202A21", fg = "#9acb78", bright = "#c4e6a0",
-    mid = "#79a85b", dim = "#58734a", muted = "#344b32",
-    accent = "#d6a45d", accent_bright = "#efc477",
-    string = "#b6bd78", red = "#d97968",
+    black = "#101518", background = "#141B1F", surface = "#1A2226",
+    elevated = "#202A2D", overlay = "#273235", selection = "#303D3B",
+    border = "#35423F", fg = "#A6C995", bright = "#C5DDB5",
+    mid = "#88AD79", dim = "#718B6C", muted = "#465C4B",
+    comment = "#46564D", doc = "#53665A", disabled = "#53615A",
+    line_nr = "#53615A", sage = "#9BBFB9",
+    accent = "#D6B486", accent_bright = "#C9C99C",
+    lavender = "#AAA7BC", search = "#806E50",
+    string = "#C9C99C", red = "#C58F88",
   },
   mono = {
     black = "#080c09", fg = "#a6c5a8", bright = "#e0f0df",
@@ -39,8 +44,19 @@ function M.setup(style)
     error("minmax.nvim: unknown variant '" .. tostring(style) .. "'")
   end
 
-  -- Resolve the variant background only after selecting its palette.
+  -- Resolve variant-specific surfaces and semantic colors with safe fallbacks.
   local background = p.background or p.black
+  local surface = p.surface or background
+  local elevated = p.elevated or background
+  local selection = p.selection or "NONE"
+  local border = p.border or p.muted
+  local comment = p.comment or p.dim
+  local doc = p.doc or p.dim
+  local disabled = p.disabled or p.dim
+  local line_nr = p.line_nr or p.dim
+  local sage = p.sage or p.mid
+  local lavender = p.lavender or p.fg
+  local search = p.search or p.accent_bright
 
   vim.opt.background = "dark"
   vim.g.colors_name = "minmax-" .. style
@@ -49,12 +65,12 @@ function M.setup(style)
     -- Core editor
     Normal = { fg = p.fg, bg = background },
     NormalNC = { fg = p.fg, bg = background },
-    NormalFloat = { fg = p.fg, bg = background },
+    NormalFloat = { fg = p.fg, bg = surface },
     EndOfBuffer = { fg = p.muted },
     SignColumn = { fg = p.fg, bg = background },
-    FoldColumn = { fg = p.dim, bg = background },
-    Folded = { fg = p.dim, bg = background, italic = true },
-    LineNr = { fg = p.dim },
+    FoldColumn = { fg = disabled, bg = background },
+    Folded = { fg = disabled, bg = surface, italic = true },
+    LineNr = { fg = line_nr },
     CursorLine = { bg = "NONE" },
     CursorLineNr = { fg = p.bright, bold = true },
     Cursor = { fg = p.black, bg = p.bright },
@@ -62,31 +78,31 @@ function M.setup(style)
     ColorColumn = { bg = "NONE" },
     NonText = { fg = p.muted },
     Whitespace = { fg = p.muted },
-    SpecialKey = { fg = p.dim },
-    Conceal = { fg = p.dim },
-    WinSeparator = { fg = p.muted, bg = "NONE" },
-    VertSplit = { fg = p.muted, bg = "NONE" },
+    SpecialKey = { fg = disabled },
+    Conceal = { fg = disabled },
+    WinSeparator = { fg = border, bg = "NONE" },
+    VertSplit = { fg = border, bg = "NONE" },
 
     -- Selection, search and navigation
-    Visual = { fg = p.bright, bg = "NONE", reverse = true },
-    VisualNOS = { fg = p.bright, bg = "NONE", reverse = true },
-    Search = { fg = p.accent_bright, bg = "NONE", underline = true },
+    Visual = { fg = p.bright, bg = selection },
+    VisualNOS = { fg = p.bright, bg = selection },
+    Search = { fg = search, bg = "NONE", underline = true },
     IncSearch = { fg = p.black, bg = p.accent_bright, bold = true },
     CurSearch = { fg = p.black, bg = p.accent_bright, bold = true },
     Substitute = { fg = p.black, bg = p.accent_bright },
     MatchParen = { fg = p.bright, bg = "NONE", underline = true, bold = true },
 
     -- Floating windows and completion
-    FloatBorder = { fg = p.mid, bg = background },
-    FloatTitle = { fg = p.accent, bg = background, bold = true },
-    FloatFooter = { fg = p.dim, bg = background },
-    Pmenu = { fg = p.fg, bg = background },
-    PmenuSel = { fg = p.bright, bg = "NONE", reverse = true, bold = true },
-    PmenuSbar = { bg = background },
-    PmenuThumb = { bg = p.dim },
-    PmenuKind = { fg = p.mid, bg = background },
+    FloatBorder = { fg = border, bg = surface },
+    FloatTitle = { fg = p.accent, bg = surface, bold = true },
+    FloatFooter = { fg = disabled, bg = surface },
+    Pmenu = { fg = p.fg, bg = surface },
+    PmenuSel = { fg = p.bright, bg = selection, bold = true },
+    PmenuSbar = { bg = surface },
+    PmenuThumb = { bg = p.mid },
+    PmenuKind = { fg = sage, bg = surface },
     PmenuKindSel = { fg = p.bright, bg = "NONE", reverse = true },
-    PmenuExtra = { fg = p.dim, bg = background },
+    PmenuExtra = { fg = disabled, bg = surface },
     PmenuExtraSel = { fg = p.bright, bg = "NONE", reverse = true },
     WildMenu = { fg = p.black, bg = p.bright, bold = true },
     Question = { fg = p.accent, bold = true },
@@ -98,7 +114,7 @@ function M.setup(style)
     Directory = { fg = p.bright, bold = true },
 
     -- Traditional syntax groups
-    Comment = { fg = p.dim, italic = true },
+    Comment = { fg = comment, italic = true },
     Constant = { fg = p.accent },
     String = { fg = p.string },
     Character = { fg = p.string },
@@ -107,17 +123,17 @@ function M.setup(style)
     Float = { fg = p.accent },
     Identifier = { fg = p.fg },
     Function = { fg = p.bright, bold = true },
-    Statement = { fg = p.fg, bold = true },
-    Conditional = { fg = p.fg, bold = true },
-    Repeat = { fg = p.fg, bold = true },
+    Statement = { fg = lavender, bold = true },
+    Conditional = { fg = lavender, bold = true },
+    Repeat = { fg = lavender, bold = true },
     Label = { fg = p.mid, bold = true },
     Operator = { fg = p.accent },
-    Keyword = { fg = p.fg, bold = true },
-    Exception = { fg = p.fg, bold = true },
-    Type = { fg = p.mid, bold = true },
+    Keyword = { fg = lavender, bold = true },
+    Exception = { fg = p.red, bold = true },
+    Type = { fg = sage, bold = true },
     StorageClass = { fg = p.fg, bold = true },
-    Structure = { fg = p.mid, bold = true },
-    Typedef = { fg = p.mid, bold = true },
+    Structure = { fg = sage, bold = true },
+    Typedef = { fg = sage, bold = true },
     PreProc = { fg = p.mid, bold = true },
     Include = { fg = p.accent, bold = true },
     Define = { fg = p.mid, bold = true },
@@ -130,7 +146,7 @@ function M.setup(style)
     Underlined = { fg = p.bright, underline = true },
     Bold = { fg = p.bright, bold = true },
     Italic = { italic = true },
-    Ignore = { fg = p.dim },
+    Ignore = { fg = disabled },
     Todo = { fg = p.black, bg = p.accent_bright, bold = true },
 
     -- Man pages
@@ -187,8 +203,8 @@ function M.setup(style)
     GitSignsDelete = { fg = p.red },
 
     -- Status and tab lines
-    StatusLine = { fg = p.fg, bg = background },
-    StatusLineNC = { fg = p.dim, bg = background },
+    StatusLine = { fg = p.fg, bg = surface },
+    StatusLineNC = { fg = disabled, bg = surface },
     lualine_c_normal = { fg = p.fg, bg = background },
     lualine_x_normal = { fg = p.fg, bg = background },
     TabLine = { fg = p.dim, bg = "NONE" },
@@ -235,7 +251,8 @@ function M.setup(style)
   -- Tree-sitter captures. Bold is reserved for syntax structure:
   -- declarations, control flow, functions, and types.
   set_groups({
-    ["@comment"] = { fg = p.dim, italic = true },
+    ["@comment"] = { fg = comment, italic = true },
+    ["@comment.documentation"] = { fg = doc, italic = true },
     ["@comment.todo"] = { fg = p.black, bg = p.accent_bright, bold = true },
     ["@variable"] = { fg = p.fg },
     ["@variable.builtin"] = { fg = p.accent },
@@ -263,31 +280,31 @@ function M.setup(style)
     ["@function.method"] = { fg = p.bright, bold = true },
     ["@function.method.call"] = { fg = p.bright, bold = true },
     ["@method"] = { fg = p.bright, bold = true },
-    ["@constructor"] = { fg = p.mid, bold = true },
+    ["@constructor"] = { fg = sage, bold = true },
 
-    ["@keyword"] = { fg = p.fg, bold = true },
-    ["@keyword.conditional"] = { fg = p.fg, bold = true },
-    ["@keyword.repeat"] = { fg = p.fg, bold = true },
-    ["@keyword.return"] = { fg = p.accent_bright, bold = true },
+    ["@keyword"] = { fg = lavender, bold = true },
+    ["@keyword.conditional"] = { fg = lavender, bold = true },
+    ["@keyword.repeat"] = { fg = lavender, bold = true },
+    ["@keyword.return"] = { fg = lavender, bold = true },
     ["@keyword.exception"] = { fg = p.red, bold = true },
     ["@keyword.directive"] = { fg = p.mid, bold = true },
     ["@keyword.directive.define"] = { fg = p.accent, bold = true },
     ["@keyword.operator"] = { fg = p.accent },
     ["@operator"] = { fg = p.accent },
 
-    ["@type"] = { fg = p.mid, bold = true },
-    ["@type.builtin"] = { fg = p.mid, bold = true },
+    ["@type"] = { fg = sage, bold = true },
+    ["@type.builtin"] = { fg = sage, bold = true },
     ["@type.definition"] = { fg = p.bright, bold = true },
     ["@attribute"] = { fg = p.accent },
     ["@property"] = { fg = p.fg },
     ["@field"] = { fg = p.fg },
     ["@punctuation"] = { fg = p.mid },
     ["@punctuation.bracket"] = { fg = p.mid },
-    ["@punctuation.delimiter"] = { fg = p.dim },
+    ["@punctuation.delimiter"] = { fg = disabled },
     ["@punctuation.special"] = { fg = p.accent },
     ["@tag"] = { fg = p.mid, bold = true },
     ["@tag.attribute"] = { fg = p.fg },
-    ["@tag.delimiter"] = { fg = p.dim },
+    ["@tag.delimiter"] = { fg = disabled },
 
     -- Markdown and documentation
     ["@markup.heading"] = { fg = p.bright, bold = true },
@@ -304,16 +321,16 @@ function M.setup(style)
   -- C and C++-specific legacy groups remain useful without Tree-sitter.
   set_groups({
     cStatement = { fg = p.fg, bold = true },
-    cType = { fg = p.mid, bold = true },
+    cType = { fg = sage, bold = true },
     cStorageClass = { fg = p.fg, bold = true },
-    cStructure = { fg = p.mid, bold = true },
+    cStructure = { fg = sage, bold = true },
     cOperator = { fg = p.accent },
     cConstant = { fg = p.accent },
     cPreProc = { fg = p.mid, bold = true },
     cInclude = { fg = p.accent, bold = true },
     cDefine = { fg = p.accent, bold = true },
     cppStatement = { fg = p.fg, bold = true },
-    cppType = { fg = p.mid, bold = true },
+    cppType = { fg = sage, bold = true },
     cppAccess = { fg = p.fg, bold = true },
     cppModifier = { fg = p.fg, bold = true },
   })
