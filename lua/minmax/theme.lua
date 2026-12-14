@@ -86,6 +86,31 @@ function M.setup(style)
   local search = p.search or p.accent_bright
   local signature = p.signature or p.mid or p.fg
 
+  -- Telescope owns several independent highlight groups. Define every panel
+  -- explicitly so it cannot fall back to plugin defaults or terminal colors.
+  local telescope_groups = {
+    TelescopeNormal = { fg = p.fg, bg = background },
+    TelescopeBorder = { fg = border, bg = background },
+    TelescopeTitle = { fg = p.accent, bg = background, bold = true },
+    TelescopePromptNormal = { fg = p.fg, bg = background },
+    TelescopePromptBorder = { fg = border, bg = background },
+    TelescopePromptTitle = { fg = p.accent, bg = background, bold = true },
+    TelescopePromptPrefix = { fg = p.accent, bg = background, bold = true },
+    TelescopePromptCounter = { fg = disabled, bg = background },
+    TelescopeResultsNormal = { fg = p.fg, bg = background },
+    TelescopeResultsBorder = { fg = border, bg = background },
+    TelescopeResultsTitle = { fg = p.accent, bg = background, bold = true },
+    TelescopePreviewNormal = { fg = p.fg, bg = background },
+    TelescopePreviewBorder = { fg = border, bg = background },
+    TelescopePreviewTitle = { fg = p.accent, bg = background, bold = true },
+    TelescopeSelection = { fg = p.bright, bg = selection, bold = true, reverse = not p.selection },
+    TelescopeSelectionCaret = { fg = p.mid, bg = selection, bold = true, reverse = not p.selection },
+    TelescopeMultiSelection = { fg = p.accent, bg = background },
+    TelescopeMatching = { fg = p.accent_bright, bg = background, bold = true },
+    TelescopePreviewLine = { fg = p.fg, bg = selection },
+    TelescopePreviewMatch = { fg = p.accent_bright, bg = background, bold = true },
+  }
+
   vim.opt.background = "dark"
   vim.g.colors_name = "minmax-" .. style
 
@@ -242,10 +267,6 @@ function M.setup(style)
     WinBarNC = { fg = p.dim, bg = "NONE" },
 
     -- Common plugin integrations
-    TelescopeBorder = { fg = p.mid, bg = "NONE" },
-    TelescopeTitle = { fg = p.accent, bold = true },
-    TelescopePromptPrefix = { fg = p.accent, bold = true },
-    TelescopeSelection = { fg = p.bright, bg = "NONE", reverse = true },
     NeoTreeDirectoryIcon = { fg = p.mid },
     NeoTreeDirectoryName = { fg = p.bright },
     NeoTreeGitAdded = { fg = p.mid },
@@ -274,6 +295,20 @@ function M.setup(style)
     MiniFilesNormal = { fg = p.fg, bg = background },
     MiniFilesTitle = { fg = p.dim, bg = background },
     MiniFilesTitleFocused = { fg = p.accent, bg = background, bold = true },
+    MiniFilesBorder = { fg = border, bg = background },
+    MiniFilesCursorLine = { fg = p.bright, bg = selection, bold = true },
+  })
+
+  -- Apply Telescope groups now and immediately before each picker opens.
+  -- This keeps the theme in control even if Telescope initializes later.
+  set_groups(telescope_groups)
+  local telescope_augroup = vim.api.nvim_create_augroup("MinMaxTelescopeHighlights", { clear = true })
+  vim.api.nvim_create_autocmd("User", {
+    group = telescope_augroup,
+    pattern = "TelescopeFindPre",
+    callback = function()
+      set_groups(telescope_groups)
+    end,
   })
 
   -- Tree-sitter captures. Bold is reserved for syntax structure:
