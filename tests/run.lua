@@ -19,7 +19,7 @@ vim = {
 local theme = require("minmax.theme")
 
 local variants = {
-  phosphor = { background = "#202A21", foreground = "#9acb78", name = "minmax-phosphor" },
+  phosphor = { background = "#141B1F", foreground = "#A6C995", name = "minmax-phosphor" },
   mono = { background = "#080c09", foreground = "#a6c5a8", name = "minmax-mono" },
   amber = { background = "#100c07", foreground = "#d6a45d", name = "minmax-amber" },
   oxide = { background = "#090e0d", foreground = "#83b5a3", name = "minmax-oxide" },
@@ -39,10 +39,22 @@ for variant, expected in pairs(variants) do
   assert(highlights.manOptionDesc.bold, variant .. ": man option descriptions are bold")
   assert(highlights.manReference.underline, variant .. ": man references are underlined")
   assert(highlights.manItalic.italic, variant .. ": man italics are preserved")
-  assert(highlights.NormalFloat.bg == expected.background, variant .. ": float background")
-  assert(highlights.Pmenu.bg == expected.background, variant .. ": completion background")
-  assert(highlights.StatusLine.bg == expected.background, variant .. ": active statusline background")
-  assert(highlights.StatusLineNC.bg == expected.background, variant .. ": inactive statusline background")
+  local surface = variant == "phosphor" and "#1A2226" or expected.background
+  assert(highlights.NormalFloat.bg == surface, variant .. ": float background")
+  assert(highlights.Pmenu.bg == surface, variant .. ": completion background")
+  assert(highlights.StatusLine.bg == surface, variant .. ": active statusline background")
+  assert(highlights.StatusLineNC.bg == surface, variant .. ": inactive statusline background")
+
+  if variant == "phosphor" then
+    assert(highlights.Comment.fg == "#46564D", "phosphor: subdued comments")
+    assert(highlights["@comment.documentation"].fg == "#53665A", "phosphor: documentation comments")
+    assert(highlights.LineNr.fg == "#53615A", "phosphor: line numbers")
+    assert(highlights.Function.fg == "#88AD79", "phosphor: function color")
+    assert(highlights.Type.fg == "#9BBFB9", "phosphor: type color")
+    assert(highlights.Keyword.fg == "#AAA7BC", "phosphor: keyword color")
+    assert(highlights.String.fg == "#C9C99C", "phosphor: string color")
+    assert(highlights.Visual.bg == "#303D3B", "phosphor: selection surface")
+  end
   assert(highlights.WhichKeyIcon.underline == false, variant .. ": WhichKey icon underline disabled")
   assert(highlights.WhichKeyIcon.undercurl == false, variant .. ": WhichKey icon undercurl disabled")
   assert(highlights.WhichKeyIcon.bg == expected.background, variant .. ": WhichKey icon background")
