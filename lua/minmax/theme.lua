@@ -2,16 +2,28 @@ local M = {}
 
 local palettes = {
   phosphor = {
-    black = "#151822", background = "#1B1F2A", surface = "#22283A",
-    elevated = "#2A2F44", overlay = "#30384F", selection = "#3A4057",
-    border = "#414458", fg = "#B8E49B", bright = "#D7E9C3",
-    mid = "#91DF79", dim = "#789B78", muted = "#536B5B",
-    comment = "#62677F", doc = "#7B8098", disabled = "#777D99",
-    line_nr = "#62677F", sage = "#83D9D0",
-    accent = "#F2AD72", accent_bright = "#E8D58E",
-    lavender = "#AAA7D9", search = "#F2AD72",
-    string = "#E8D58E", red = "#E58D91",
-    blue = "#8DBCF0",
+    backgrounds = {
+      black = "#151822", background = "#1B1F2A", surface = "#22283A",
+      elevated = "#2A2F44", overlay = "#30384F", selection = "#3A4057",
+      border = "#414458",
+    },
+    neutrals = {
+      comment = "#62677F", doc = "#7B8098", disabled = "#777D99",
+      line_nr = "#62677F",
+    },
+    -- Every luminous hue belongs to the Phosphor spectrum.
+    family = {
+      green = {
+        fg = "#B8E49B", bright = "#D7E9C3", mid = "#91DF79",
+        dim = "#789B78", muted = "#536B5B",
+      },
+      cyan = { sage = "#83D9D0" },
+      blue = { blue = "#8DBCF0" },
+      violet = { lavender = "#AAA7D9" },
+      rose = { red = "#E58D91" },
+      amber = { accent = "#F2AD72", search = "#F2AD72" },
+      yellow = { accent_bright = "#E8D58E", string = "#E8D58E" },
+    },
   },
   mono = {
     black = "#080c09", fg = "#a6c5a8", bright = "#e0f0df",
@@ -40,9 +52,20 @@ local function set_groups(groups)
 end
 
 function M.setup(style)
-  local p = palettes[style]
-  if not p then
+  local source = palettes[style]
+  if not source then
     error("minmax.nvim: unknown variant '" .. tostring(style) .. "'")
+  end
+
+  -- Resolve the nested Phosphor spectrum into semantic highlight roles.
+  local p = source
+  if source.family then
+    p = {}
+    for key, value in pairs(source.backgrounds) do p[key] = value end
+    for key, value in pairs(source.neutrals) do p[key] = value end
+    for _, hue in pairs(source.family) do
+      for role, color in pairs(hue) do p[role] = color end
+    end
   end
 
   -- Resolve variant-specific surfaces and semantic colors with safe fallbacks.
