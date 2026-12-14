@@ -1,5 +1,7 @@
 local M = {}
 
+local UI_BACKGROUND = "#151822"
+
 local palettes = {
   phosphor = {
     backgrounds = {
@@ -69,10 +71,10 @@ function M.setup(style)
     end
   end
 
-  -- Resolve variant-specific surfaces and semantic colors with safe fallbacks.
-  local background = p.background or p.black
-  local surface = p.surface or background
-  local elevated = p.elevated or background
+  -- Every variant shares one UI background. Variant palettes only change color.
+  local background = UI_BACKGROUND
+  local surface = background
+  local elevated = background
   local selection = p.selection or "NONE"
   local border = p.border or p.muted
   local comment = p.comment or p.dim
