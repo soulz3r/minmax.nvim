@@ -301,7 +301,7 @@ function M.setup(style)
 
   -- Plugin integrations live in MinMax, never in consumer dotfiles.
   -- Keep every ordinary UI surface on the shared background.
-  set_groups({
+  local plugin_groups = {
     -- Neovim UI fallbacks and completion.
     FloatFooter = { fg = disabled, bg = background },
     WinBar = { fg = p.fg, bg = background },
@@ -450,8 +450,19 @@ function M.setup(style)
     lualine_x_inactive = { fg = disabled, bg = background },
     lualine_y_inactive = { fg = disabled, bg = background },
     lualine_z_inactive = { fg = disabled, bg = background },
-    lualine_c_normal = { fg = p.fg, bg = background },
-    lualine_x_normal = { fg = p.fg, bg = background },
+  }
+  set_groups(plugin_groups)
+
+  -- Plugins can create or reset their highlights after the colorscheme loads.
+  -- Reapply MinMax's definitions after lazy.nvim finishes loading UI plugins.
+  local plugin_augroup = vim.api.nvim_create_augroup("MinMaxPluginHighlights", { clear = true })
+  vim.api.nvim_create_autocmd("User", {
+    group = plugin_augroup,
+    pattern = { "VeryLazy", "LazyLoad" },
+    callback = function()
+      set_groups(plugin_groups)
+      set_groups(telescope_groups)
+    end,
   })
 
   -- Apply Telescope groups now and immediately before each picker opens.
