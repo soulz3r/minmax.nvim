@@ -2,6 +2,7 @@
 package.path = "./lua/?.lua;./lua/?/init.lua;" .. package.path
 
 local highlights = {}
+local autocmds = {}
 vim = {
   opt = setmetatable({}, {
     __newindex = function(_, key, value)
@@ -13,16 +14,22 @@ vim = {
     nvim_set_hl = function(_, group, spec)
       highlights[group] = spec
     end,
+    nvim_create_augroup = function(name)
+      return name
+    end,
+    nvim_create_autocmd = function(event, spec)
+      autocmds[#autocmds + 1] = { event = event, spec = spec }
+    end,
   },
 }
 
 local theme = require("minmax.theme")
 
 local variants = {
-  phosphor = { background = "#1B1F2A", foreground = "#B8E49B", name = "minmax-phosphor" },
-  mono = { background = "#080c09", foreground = "#a6c5a8", name = "minmax-mono" },
-  amber = { background = "#100c07", foreground = "#d6a45d", name = "minmax-amber" },
-  oxide = { background = "#090e0d", foreground = "#83b5a3", name = "minmax-oxide" },
+  phosphor = { background = "#151822", foreground = "#C6CAD8", name = "minmax-phosphor" },
+  mono = { background = "#151822", foreground = "#a6c5a8", name = "minmax-mono" },
+  amber = { background = "#151822", foreground = "#d6a45d", name = "minmax-amber" },
+  oxide = { background = "#151822", foreground = "#83b5a3", name = "minmax-oxide" },
 }
 
 for variant, expected in pairs(variants) do
@@ -39,12 +46,29 @@ for variant, expected in pairs(variants) do
   assert(highlights.manOptionDesc.bold, variant .. ": man option descriptions are bold")
   assert(highlights.manReference.underline, variant .. ": man references are underlined")
   assert(highlights.manItalic.italic, variant .. ": man italics are preserved")
-  local surface = variant == "phosphor" and "#22283A" or expected.background
-  local elevated = variant == "phosphor" and "#2A2F44" or expected.background
-  assert(highlights.NormalFloat.bg == elevated, variant .. ": float background")
-  assert(highlights.Pmenu.bg == surface, variant .. ": completion background")
-  assert(highlights.StatusLine.bg == surface, variant .. ": active statusline background")
-  assert(highlights.StatusLineNC.bg == surface, variant .. ": inactive statusline background")
+  assert(highlights.NormalFloat.bg == expected.background, variant .. ": float background")
+  assert(highlights.FloatBorder.bg == expected.background, variant .. ": float border background")
+  assert(highlights.Pmenu.bg == expected.background, variant .. ": completion background")
+  assert(highlights.StatusLine.bg == expected.background, variant .. ": active statusline background")
+  assert(highlights.StatusLineNC.bg == expected.background, variant .. ": inactive statusline background")
+  assert(highlights.TelescopeNormal.bg == expected.background, variant .. ": Telescope normal background")
+  assert(highlights.TelescopePromptNormal.bg == expected.background, variant .. ": Telescope prompt background")
+  assert(highlights.TelescopeResultsNormal.bg == expected.background, variant .. ": Telescope results background")
+  assert(highlights.TelescopePreviewNormal.bg == expected.background, variant .. ": Telescope preview background")
+  assert(highlights.TelescopePromptBorder.bg == expected.background, variant .. ": Telescope prompt border background")
+  assert(highlights.TelescopeResultsBorder.bg == expected.background, variant .. ": Telescope results border background")
+  assert(highlights.TelescopePreviewBorder.bg == expected.background, variant .. ": Telescope preview border background")
+  assert(highlights.TelescopeTitle.bg == expected.background, variant .. ": Telescope title background")
+  assert(highlights.TelescopeSelection.bg == (variant == "phosphor" and "#3A4057" or "NONE"), variant .. ": Telescope selection")
+  local telescope_autocmd
+  for _, autocmd in ipairs(autocmds) do
+    if autocmd.event == "User" and autocmd.spec.pattern == "TelescopeFindPre" then
+      telescope_autocmd = autocmd.spec
+    end
+  end
+  assert(telescope_autocmd, variant .. ": Telescope reapply autocmd exists")
+  telescope_autocmd.callback()
+  assert(highlights.TelescopeNormal.bg == expected.background, variant .. ": Telescope highlights reapply")
 
   if variant == "phosphor" then
     assert(highlights.Comment.fg == "#62677F", "phosphor: muted lavender-grey comments")
@@ -56,7 +80,7 @@ for variant, expected in pairs(variants) do
     assert(highlights.DiagnosticHint.fg == "#789B78", "phosphor: Dream dim phosphor")
     assert(highlights.EndOfBuffer.fg == "#536B5B", "phosphor: Dream muted phosphor")
     assert(highlights.Type.fg == "#83D9D0", "phosphor: cyan type color")
-    assert(highlights.Keyword.fg == "#AAA7D9", "phosphor: spectral violet keyword color")
+    assert(highlights.Keyword.fg == "#BDA7F2", "phosphor: spectral violet keyword color")
     assert(highlights["@module"].fg == "#8DBCF0", "phosphor: spectral blue module color")
     assert(highlights["@attribute"].fg == "#8DBCF0", "phosphor: spectral blue attribute color")
     assert(highlights.String.fg == "#E8D58E", "phosphor: yellow string color")
