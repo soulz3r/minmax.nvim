@@ -57,7 +57,7 @@ The same four palettes are available outside Neovim:
 | Amber | `ports/wezterm/minmax-amber.toml` | `ports/termux/minmax-amber.properties` | `ports/fzf/minmax-amber.sh` |
 | Oxide | `ports/wezterm/minmax-oxide.toml` | `ports/termux/minmax-oxide.properties` | `ports/fzf/minmax-oxide.sh` |
 
-The Neovim colorschemes retain their own four variant identities and opaque editor backgrounds. The terminal ports intentionally share a separate green-dominant direction: ANSI slots traditionally used for blue, magenta, and cyan are remapped to distinct moss, sage, and mint greens. Directories, prompts, selections, and important UI markers use bold or bright green. Amber remains available for emphasis and warnings; red is reserved for errors and archives. No blue, cyan, or magenta hues are used in these terminal palettes. WezTerm keeps ten additional Minmax colors at indexes 16-25 for optional semantic styling; indexes 26-255 remain untouched. Bash `LS_COLORS` uses portable ANSI codes, so its file-type colors do not depend on WezTerm-specific indexes.
+The Neovim and terminal ports share the same Phosphor identity: a cool graphite base (#151822), a soft neutral foreground (#C6CAD8), and a luminous green signature (#B8E49B). Green remains the defining accent, while muted cyan, blue, violet, rose, amber, and yellow provide a restrained spectral syntax and status hierarchy. ANSI slots stay visually distinct instead of collapsing every accent into green. WezTerm keeps ten additional Minmax colors at indexes 16-25 for semantic styling; indexes 26-255 remain untouched. Bash `LS_COLORS` uses portable ANSI codes, so its file-type colors do not depend on WezTerm-specific indexes.
 
 ### WezTerm
 
@@ -98,7 +98,7 @@ Source the matching shell file from your shell startup:
 source /path/to/minmax.nvim/ports/fzf/minmax-phosphor.sh
 ```
 
-fzf keeps the terminal background transparent and the current selection on a muted surface. Prompts, pointers, markers, and selected text use bold green; the selection surface uses a darker green. Variant-specific amber or copper accents remain available for matches and emphasis. No blue, cyan, or magenta is used.
+fzf uses the same graphite background and muted selection surface as the editor. The prompt and main selection retain the Phosphor green signature, while info, pointer, marker, spinner, matches, and borders use distinct soft spectral accents for clear status separation.
 
 ## License
 
