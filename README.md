@@ -6,7 +6,7 @@ A minimal, terminal-inspired colorscheme family for Neovim. Built around phospho
 
 | Colorscheme | Character |
 | --- | --- |
-| `minmax-phosphor` | Phosphor green with restrained amber accents |
+| `minmax-phosphor` | Phosphor green signature with soft spectral accents |
 | `minmax-mono` | Soft monochrome green |
 | `minmax-amber` | Warm amber with green details |
 | `minmax-oxide` | Muted oxidized tones with copper accents |
