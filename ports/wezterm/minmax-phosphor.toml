@@ -1,60 +1,59 @@
-# minmax.nvim phosphor palette for WezTerm.
-# Green-dominant ANSI palette. No blue, cyan, or magenta slots.
+# minmax.nvim Phosphor spectral palette for WezTerm.
+# Palette source: lua/minmax/theme.lua (Phosphor family).
 # Load with: color_scheme = "minmax-phosphor"
 
 [colors]
-foreground = "#9acb78"
-background = "#202A21"
-cursor_bg = "#c4e6a0"
-cursor_border = "#c4e6a0"
-cursor_fg = "#090d08"
-selection_bg = "#344b32"
-selection_fg = "#c4e6a0"
-scrollbar_thumb = "#58734a"
-split = "#344b32"
-compose_cursor = "#efc477"
-visual_bell = "#d97968"
+foreground = "#C6CAD8"
+background = "#151822"
+cursor_bg = "#D7E9C3"
+cursor_border = "#D7E9C3"
+cursor_fg = "#151822"
+selection_bg = "#3A4057"
+selection_fg = "#C6CAD8"
+scrollbar_thumb = "#789B78"
+split = "#414458"
+compose_cursor = "#F2AD72"
+visual_bell = "#E58D91"
 
-ansi = ["#090d08", "#d97968", "#79a85b", "#d6a45d", "#58734a", "#b6d69b", "#78b88a", "#9acb78"]
-brights = ["#344b32", "#ef9888", "#c4e6a0", "#efc477", "#79a85b", "#d5e8bd", "#a4d8b0", "#c4e6a0"]
+ansi = ["#151822", "#E58D91", "#91DF79", "#F2AD72", "#8DBCF0", "#BDA7F2", "#83D9D0", "#C6CAD8"]
+brights = ["#30384F", "#F0A7AA", "#D7E9C3", "#E8D58E", "#A8C9F0", "#CDBCF4", "#A5E3DC", "#EEF0F7"]
 
 [colors.indexed]
-16 = "#090d08"
-17 = "#9acb78"
-18 = "#c4e6a0"
-19 = "#79a85b"
-20 = "#58734a"
-21 = "#344b32"
-22 = "#d6a45d"
-23 = "#efc477"
-24 = "#b6bd78"
-25 = "#d97968"
-
+16 = "#151822"
+17 = "#B8E49B"
+18 = "#D7E9C3"
+19 = "#91DF79"
+20 = "#789B78"
+21 = "#536B5B"
+22 = "#F2AD72"
+23 = "#E8D58E"
+24 = "#83D9D0"
+25 = "#E58D91"
 
 [colors.tab_bar]
-background = "#090d08"
+background = "#151822"
 
 [colors.tab_bar.active_tab]
-bg_color = "#79a85b"
-fg_color = "#090d08"
+bg_color = "#91DF79"
+fg_color = "#151822"
 intensity = "Bold"
 
 [colors.tab_bar.inactive_tab]
-bg_color = "#344b32"
-fg_color = "#58734a"
+bg_color = "#22283A"
+fg_color = "#777D99"
 
 [colors.tab_bar.inactive_tab_hover]
-bg_color = "#58734a"
-fg_color = "#c4e6a0"
+bg_color = "#30384F"
+fg_color = "#D7E9C3"
 italic = true
 
 [colors.tab_bar.new_tab]
-bg_color = "#090d08"
-fg_color = "#79a85b"
+bg_color = "#151822"
+fg_color = "#91DF79"
 
 [colors.tab_bar.new_tab_hover]
-bg_color = "#d6a45d"
-fg_color = "#090d08"
+bg_color = "#F2AD72"
+fg_color = "#151822"
 italic = true
 
 [metadata]
