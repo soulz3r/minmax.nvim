@@ -146,7 +146,7 @@ function M.setup(style)
     MatchParen = { fg = p.bright, bg = "NONE", underline = true, bold = true },
 
     -- Floating windows and completion
-    FloatBorder = { fg = border, bg = elevated },
+    FloatBorder = { fg = border, bg = background },
     FloatTitle = { fg = p.accent, bg = elevated, bold = true },
     FloatFooter = { fg = disabled, bg = elevated },
     Pmenu = { fg = p.fg, bg = surface },
@@ -358,6 +358,15 @@ function M.setup(style)
     CmpItemKind = { fg = sage, bg = background },
     CmpItemMenu = { fg = disabled, bg = background },
 
+    -- Blink.cmp completion, documentation, and signature popups.
+    BlinkCmpMenu = { fg = p.fg, bg = background },
+    BlinkCmpMenuSelection = { fg = p.bright, bg = selection, bold = true },
+    BlinkCmpDoc = { fg = p.fg, bg = background },
+    BlinkCmpDocSeparator = { fg = border, bg = background },
+    BlinkCmpDocCursorLine = { fg = p.bright, bg = selection },
+    BlinkCmpSignatureHelp = { fg = p.fg, bg = background },
+    BlinkCmpSignatureHelpActiveParameter = { fg = p.bright, bg = selection, bold = true },
+
     -- Trouble, Dressing, and debugger.
     TroubleNormal = { fg = p.fg, bg = background },
     TroubleNormalNC = { fg = p.fg, bg = background },
@@ -453,6 +462,35 @@ function M.setup(style)
   }
   set_groups(plugin_groups)
 
+  -- One border contract for native windows and every popup integration.
+  -- Phosphor uses #414458: a restrained graphite outline against #151822.
+  -- Other variants use their own muted palette tone in the same role.
+  local popup_border_names = {
+    -- Neovim native floating windows and completion menus.
+    "FloatBorder", "PmenuBorder",
+    -- Telescope.
+    "TelescopeBorder", "TelescopePromptBorder", "TelescopeResultsBorder", "TelescopePreviewBorder",
+    -- Blink.cmp.
+    "BlinkCmpMenuBorder", "BlinkCmpDocBorder", "BlinkCmpSignatureHelpBorder",
+    -- Other completion and command-line frontends.
+    "CmpBorder", "CmpDocBorder", "TinyCmdlineBorder",
+    -- LSP and debugger popups.
+    "LspInfoBorder", "LspFloatWinBorder", "DapUIFloatBorder",
+    -- Which-Key and Mini.nvim.
+    "WhichKeyBorder", "MiniFilesBorder", "MiniNotifyBorder",
+    -- Optional integrations already covered by MinMax's plugin palette.
+    "DressingInputBorder", "DressingSelectBorder", "MasonWindowBorder",
+    "NoicePopupBorder", "NoiceCmdlinePopupBorder", "NoiceConfirmBorder", "NoiceSplitBorder",
+    "SnacksPickerBorder", "SnacksPickerPreviewBorder", "SnacksInputBorder", "SnacksWinBorder",
+    "NotifyINFOBorder", "NotifyWARNBorder", "NotifyERRORBorder", "NotifyDEBUGBorder", "NotifyTRACEBorder",
+    "NeoTreeFloatBorder", "NeoTreePopupBorder",
+  }
+  local popup_border_groups = {}
+  for _, group in ipairs(popup_border_names) do
+    popup_border_groups[group] = { fg = border, bg = background }
+  end
+  set_groups(popup_border_groups)
+
   -- Plugins can create or reset their highlights after the colorscheme loads.
   -- Reapply MinMax's definitions after lazy.nvim finishes loading UI plugins.
   local plugin_augroup = vim.api.nvim_create_augroup("MinMaxPluginHighlights", { clear = true })
@@ -462,6 +500,7 @@ function M.setup(style)
     callback = function()
       set_groups(plugin_groups)
       set_groups(telescope_groups)
+      set_groups(popup_border_groups)
     end,
   })
 
@@ -474,6 +513,7 @@ function M.setup(style)
     pattern = "TelescopeFindPre",
     callback = function()
       set_groups(telescope_groups)
+      set_groups(popup_border_groups)
     end,
   })
 

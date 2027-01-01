@@ -29,10 +29,10 @@ vim = {
 local theme = require("minmax.theme")
 
 local variants = {
-  phosphor = { background = "#151822", foreground = "#C6CAD8", name = "minmax-phosphor" },
-  mono = { background = "#151822", foreground = "#a6c5a8", name = "minmax-mono" },
-  amber = { background = "#151822", foreground = "#d6a45d", name = "minmax-amber" },
-  oxide = { background = "#151822", foreground = "#83b5a3", name = "minmax-oxide" },
+  phosphor = { background = "#151822", foreground = "#C6CAD8", border = "#414458", name = "minmax-phosphor" },
+  mono = { background = "#151822", foreground = "#a6c5a8", border = "#354b3c", name = "minmax-mono" },
+  amber = { background = "#151822", foreground = "#d6a45d", border = "#51402b", name = "minmax-amber" },
+  oxide = { background = "#151822", foreground = "#83b5a3", border = "#2d4943", name = "minmax-oxide" },
 }
 
 for variant, expected in pairs(variants) do
@@ -51,7 +51,29 @@ for variant, expected in pairs(variants) do
   assert(highlights.manItalic.italic, variant .. ": man italics are preserved")
   assert(highlights.NormalFloat.bg == expected.background, variant .. ": float background")
   assert(highlights.FloatBorder.bg == expected.background, variant .. ": float border background")
+  assert(highlights.FloatBorder.fg == expected.border, variant .. ": float border color")
   assert(highlights.Pmenu.bg == expected.background, variant .. ": completion background")
+
+  local popup_border_names = {
+    "FloatBorder", "PmenuBorder",
+    "TelescopeBorder", "TelescopePromptBorder", "TelescopeResultsBorder", "TelescopePreviewBorder",
+    "BlinkCmpMenuBorder", "BlinkCmpDocBorder", "BlinkCmpSignatureHelpBorder",
+    "CmpBorder", "CmpDocBorder", "TinyCmdlineBorder",
+    "LspInfoBorder", "LspFloatWinBorder", "DapUIFloatBorder",
+    "WhichKeyBorder", "MiniFilesBorder", "MiniNotifyBorder",
+    "DressingInputBorder", "DressingSelectBorder", "MasonWindowBorder",
+    "NoicePopupBorder", "NoiceCmdlinePopupBorder", "NoiceConfirmBorder", "NoiceSplitBorder",
+    "SnacksPickerBorder", "SnacksPickerPreviewBorder", "SnacksInputBorder", "SnacksWinBorder",
+    "NotifyINFOBorder", "NotifyWARNBorder", "NotifyERRORBorder", "NotifyDEBUGBorder", "NotifyTRACEBorder",
+    "NeoTreeFloatBorder", "NeoTreePopupBorder",
+  }
+  for _, group in ipairs(popup_border_names) do
+    assert(highlights[group], variant .. ": " .. group .. " exists")
+    assert(highlights[group].fg == expected.border, variant .. ": " .. group .. " uses shared border color")
+    assert(highlights[group].bg == expected.background, variant .. ": " .. group .. " uses shared popup background")
+  end
+  assert(highlights.WinSeparator.fg == expected.border, variant .. ": split separators use shared border color")
+  assert(highlights.VertSplit.fg == expected.border, variant .. ": vertical splits use shared border color")
   assert(highlights.StatusLine.bg == expected.background, variant .. ": active statusline background")
   assert(highlights.StatusLineNC.bg == expected.background, variant .. ": inactive statusline background")
   assert(highlights.TelescopeNormal.bg == expected.background, variant .. ": Telescope normal background")
@@ -72,6 +94,18 @@ for variant, expected in pairs(variants) do
   assert(telescope_autocmd, variant .. ": Telescope reapply autocmd exists")
   telescope_autocmd.callback()
   assert(highlights.TelescopeNormal.bg == expected.background, variant .. ": Telescope highlights reapply")
+
+  local plugin_autocmd
+  for _, autocmd in ipairs(autocmds) do
+    if autocmd.event == "User" and type(autocmd.spec.pattern) == "table"
+      and vim.tbl_contains(autocmd.spec.pattern, "VeryLazy") then
+      plugin_autocmd = autocmd.spec
+    end
+  end
+  assert(plugin_autocmd, variant .. ": lazy plugin highlight reapply autocmd exists")
+  plugin_autocmd.callback()
+  assert(highlights.BlinkCmpMenuBorder.fg == expected.border, variant .. ": Blink menu border reapplied")
+  assert(highlights.PmenuBorder.fg == expected.border, variant .. ": native popup border reapplied")
 
   if variant == "phosphor" then
     assert(highlights.Comment.fg == "#62677F", "phosphor: muted lavender-grey comments")

@@ -40,6 +40,7 @@ No globals, setup calls, or custom commands are required.
 
 - Four distinct palettes sharing one visual language.
 - Opaque variant-matched backgrounds for editor windows, floating windows, and completion menus.
+- One consistent muted border color across native floats, completion menus, documentation popups, pickers, and plugin windows. In Phosphor this is graphite `#414458` on `#151822`.
 - Deliberate syntax hierarchy with selective bold for keywords, functions, types, declarations, and headings.
 - Traditional Vim highlight groups and modern Tree-sitter captures.
 - Neovim diagnostics, LSP, diff, statusline, and common plugin highlight groups.
