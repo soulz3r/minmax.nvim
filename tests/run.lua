@@ -16,12 +16,16 @@ vim = {
     end,
     nvim_create_augroup = function(name, opts)
       if opts and opts.clear then
-        autocmds = {}
+        for index = #autocmds, 1, -1 do
+          if autocmds[index].group == name then
+            table.remove(autocmds, index)
+          end
+        end
       end
       return name
     end,
     nvim_create_autocmd = function(event, spec)
-      autocmds[#autocmds + 1] = { event = event, spec = spec }
+      autocmds[#autocmds + 1] = { event = event, spec = spec, group = spec.group }
     end,
   },
 }
